@@ -3,7 +3,7 @@ const translations={"Mexican baking in Dublin.": "Panadería mexicana en Dublín
 Object.assign(translations, {
   "Christmas at Raíz Atelier · Dublin": "Navidad en Raíz Atelier · Dublín",
   "Merry &": "Dulce",
-  "Bright.": "Navidad.",
+  "Sweet.": "Navidad.",
   "Make the season a little sweeter with handmade Mexican conchas, baked in small batches in Dublin.": "Dale un toque más dulce a la Navidad con conchas mexicanas artesanales, horneadas en pequeñas tandas en Dublín.",
 
   "Agreed meeting point": "Punto de encuentro acordado",
