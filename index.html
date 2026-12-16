@@ -245,6 +245,57 @@
     #faq summary {cursor:pointer;font-weight:600;font-size:18px;}
     #faq p {max-width:760px;margin-top:12px;line-height:1.7;}
     .basket-promotion {padding:16px;border:1px solid #94715c;border-radius:8px;}
+  
+    /* Christmas storefront hero: keep the original product photography. */
+    .hero--christmas {
+      position:relative;
+      isolation:isolate;
+      min-height:0;
+      grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);
+      background:#263c2e;
+      color:#fff9e9;
+      overflow:hidden;
+      border-bottom:6px solid #b98c51;
+    }
+    .hero--christmas::before {
+      content:"";
+      position:absolute;
+      top:0; left:0; right:0;
+      height:14px;
+      background:#e9dfcb url("images/raiz-navidad-pattern.png") center 48% / 350px auto repeat-x;
+      z-index:1;
+      pointer-events:none;
+    }
+    .hero--christmas .hero-copy {
+      min-width:0;
+      padding:clamp(54px,7vw,100px) clamp(28px,6.6vw,96px);
+      transform:none;
+    }
+    .hero--christmas .eyebrow {color:#ebc58a;margin-bottom:22px;letter-spacing:.15em;}
+    .hero--christmas h1 {font-size:clamp(64px,8.4vw,112px);line-height:.98;letter-spacing:-.043em;margin-bottom:22px;}
+    .hero--christmas h1 em {color:#f1cb8b;font-weight:600;}
+    .hero--christmas .hero-copy > p:not(.eyebrow) {color:#f6ead8;font-size:clamp(16px,1.7vw,19px);line-height:1.6;max-width:460px;margin-bottom:0;}
+    .hero--christmas .hero-actions {gap:12px;margin-top:30px;}
+    .hero--christmas .button.primary {background:#f1cb8b;color:#263c2e;border-color:#f1cb8b;}
+    .hero--christmas .button.secondary {background:transparent;color:#fff9e9;border-color:#d8b683;}
+    .hero--christmas .button:focus-visible {outline:3px solid #fff9e9;outline-offset:4px;}
+    .hero--christmas .hero-photo {min-width:0;display:grid;place-items:center;padding:clamp(22px,3vw,46px);background:#eee3cf;}
+    .hero--christmas .hero-image {width:100%;height:auto;min-height:0;max-height:680px;object-fit:contain;object-position:center;border:1px solid rgba(74,48,37,.2);}
+    @media(max-width:850px) {
+      .hero--christmas {grid-template-columns:1fr;}
+      .hero--christmas .hero-copy {padding:60px 7vw 44px;}
+      .hero--christmas h1 {font-size:clamp(62px,13vw,100px);}
+      .hero--christmas .hero-photo {padding:20px;}
+      .hero--christmas .hero-image {max-height:520px;}
+    }
+    @media(max-width:480px) {
+      .hero--christmas .hero-copy {padding:50px 24px 36px;}
+      .hero--christmas h1 {font-size:clamp(54px,14vw,72px);}
+      .hero--christmas .eyebrow {font-size:11px;}
+      .hero--christmas .hero-actions {margin-top:24px;}
+      .hero--christmas .hero-photo {padding:14px;}
+    }
+
   </style>
   <!-- Cookie consent: Raíz Atelier -->
   <script type="text/javascript" charset="UTF-8" src="https://cdn.cookie-script.com/s/addba4db9f67711619445246deecfc78.js"></script>
@@ -281,17 +332,19 @@
   </nav>
 
   <main>
-    <header class="hero" id="home">
+    <header class="hero hero--christmas" id="home">
       <div class="hero-copy">
-        <span class="eyebrow">Mexican bakery · Dublin</span>
-        <h1>A little piece of <em>Mexico</em>, baked with care.</h1>
-        <p>Handmade conchas, baked in small batches in Dublin.</p>
+        <span class="eyebrow">Christmas at Raíz Atelier · Dublin</span>
+        <h1>Merry &amp; <em>Bright.</em></h1>
+        <p>Make the season a little sweeter with handmade Mexican conchas, baked in small batches in Dublin.</p>
         <div class="hero-actions">
           <a class="button primary" href="#menu">Shop the menu</a>
           <a class="button secondary" href="#order">View basket</a>
         </div>
       </div>
-      <img class="hero-image" src="images/conchas-vainilla-chocolate-editorial.jpg" alt="Conchas de vainilla y chocolate sobre una tabla de madera" style="object-fit:contain;object-position:center;background:#eee4cf;max-height:680px;min-height:0;">
+      <div class="hero-photo">
+        <img class="hero-image" src="images/conchas-vainilla-chocolate-editorial.jpg" alt="Handmade vanilla and chocolate conchas on a wooden board" fetchpriority="high">
+      </div>
     </header>
     <section id="monthly-promotion" aria-labelledby="monthly-promotion-title" style="background:var(--cream);text-align:center;padding:48px 24px;">
       <span class="eyebrow">Offer of the month</span>
@@ -527,7 +580,7 @@
       window.open('https://wa.me/353873578235?text='+encodeURIComponent(buildOrderMessage()),'_blank','noopener,noreferrer');
     };
   </script>
-  <script src="raiz-language.js?v=20261118"></script>
+  <script src="raiz-language.js?v=20261216-christmas"></script>
   <script src="order-summary.js?v=20261118"></script>
   <script src="checkout-review.js?v=20261118"></script>
 <script>
