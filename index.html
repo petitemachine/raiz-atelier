@@ -246,24 +246,25 @@
     #faq p {max-width:760px;margin-top:12px;line-height:1.7;}
     .basket-promotion {padding:16px;border:1px solid #94715c;border-radius:8px;}
   
-    /* Christmas storefront hero: keep the original product photography. */
+    /* Christmas storefront: the supplied red texture and Santa concha. */
     .hero--christmas {
       position:relative;
       isolation:isolate;
       min-height:0;
+      display:grid;
       grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);
-      background:#263c2e;
+      background:#a63a23 url("images/christmas-red-texture.jpg") center 48% / cover no-repeat;
       color:#fff9e9;
       overflow:hidden;
-      border-bottom:6px solid #b98c51;
+      border-top:3px solid #d8a66e;
+      border-bottom:6px solid #d8a66e;
     }
     .hero--christmas::before {
       content:"";
       position:absolute;
-      top:0; left:0; right:0;
-      height:14px;
-      background:#e9dfcb url("images/raiz-navidad-pattern.png") center 48% / 350px auto repeat-x;
-      z-index:1;
+      inset:0;
+      background:linear-gradient(90deg,rgba(85,20,11,.40),rgba(85,20,11,.04) 76%);
+      z-index:-1;
       pointer-events:none;
     }
     .hero--christmas .hero-copy {
@@ -271,31 +272,32 @@
       padding:clamp(54px,7vw,100px) clamp(28px,6.6vw,96px);
       transform:none;
     }
-    .hero--christmas .eyebrow {color:#ebc58a;margin-bottom:22px;letter-spacing:.15em;}
+    .hero--christmas .eyebrow {color:#ffdba5;margin-bottom:22px;letter-spacing:.15em;}
     .hero--christmas h1 {font-size:clamp(64px,8.4vw,112px);line-height:.98;letter-spacing:-.043em;margin-bottom:22px;}
-    .hero--christmas h1 em {color:#f1cb8b;font-weight:600;}
-    .hero--christmas .hero-copy > p:not(.eyebrow) {color:#f6ead8;font-size:clamp(16px,1.7vw,19px);line-height:1.6;max-width:460px;margin-bottom:0;}
+    .hero--christmas h1 em {color:#ffdcaa;font-weight:600;}
+    .hero--christmas .hero-copy > p:not(.eyebrow) {color:#fff7e9;font-size:clamp(16px,1.7vw,19px);line-height:1.6;max-width:460px;margin-bottom:0;}
     .hero--christmas .hero-actions {gap:12px;margin-top:30px;}
-    .hero--christmas .button.primary {background:#f1cb8b;color:#263c2e;border-color:#f1cb8b;}
-    .hero--christmas .button.secondary {background:transparent;color:#fff9e9;border-color:#d8b683;}
+    .hero--christmas .button.primary {background:#fff0d4;color:#7a291c;border-color:#fff0d4;}
+    .hero--christmas .button.secondary {background:transparent;color:#fff9e9;border-color:#ffe0aa;}
     .hero--christmas .button:focus-visible {outline:3px solid #fff9e9;outline-offset:4px;}
-    .hero--christmas .hero-photo {min-width:0;display:grid;place-items:center;padding:clamp(22px,3vw,46px);background:#eee3cf;}
-    .hero--christmas .hero-image {width:100%;height:auto;min-height:0;max-height:680px;object-fit:contain;object-position:center;border:1px solid rgba(74,48,37,.2);}
+    .hero--christmas .hero-photo {min-width:0;display:grid;place-items:center;padding:clamp(25px,4vw,64px) clamp(28px,5vw,70px) clamp(25px,4vw,64px) 0;background:transparent;}
+    .hero--christmas .hero-image {width:min(100%,580px);height:auto;min-height:0;max-height:620px;object-fit:contain;object-position:center;border:0;filter:drop-shadow(0 18px 22px rgba(58,13,7,.33));}
     @media(max-width:850px) {
       .hero--christmas {grid-template-columns:1fr;}
-      .hero--christmas .hero-copy {padding:60px 7vw 44px;}
+      .hero--christmas::before {background:linear-gradient(180deg,rgba(85,20,11,.33),transparent 68%);}
+      .hero--christmas .hero-copy {padding:60px 7vw 34px;}
       .hero--christmas h1 {font-size:clamp(62px,13vw,100px);}
-      .hero--christmas .hero-photo {padding:20px;}
-      .hero--christmas .hero-image {max-height:520px;}
+      .hero--christmas .hero-photo {padding:0 10% 40px;}
+      .hero--christmas .hero-image {max-width:460px;max-height:460px;}
     }
     @media(max-width:480px) {
-      .hero--christmas .hero-copy {padding:50px 24px 36px;}
+      .hero--christmas .hero-copy {padding:48px 24px 24px;}
       .hero--christmas h1 {font-size:clamp(54px,14vw,72px);}
       .hero--christmas .eyebrow {font-size:11px;}
       .hero--christmas .hero-actions {margin-top:24px;}
-      .hero--christmas .hero-photo {padding:14px;}
+      .hero--christmas .hero-photo {padding:0 20px 30px;}
+      .hero--christmas .hero-image {max-width:330px;}
     }
-
   </style>
   <!-- Cookie consent: Raíz Atelier -->
   <script type="text/javascript" charset="UTF-8" src="https://cdn.cookie-script.com/s/addba4db9f67711619445246deecfc78.js"></script>
@@ -343,7 +345,7 @@
         </div>
       </div>
       <div class="hero-photo">
-        <img class="hero-image" src="images/conchas-vainilla-chocolate-editorial.jpg" alt="Handmade vanilla and chocolate conchas on a wooden board" fetchpriority="high">
+        <img class="hero-image" src="images/santa-concha.png" alt="Christmas concha decorated with a red Santa Claus design" width="900" height="890" fetchpriority="high">
       </div>
     </header>
     <section id="monthly-promotion" aria-labelledby="monthly-promotion-title" style="background:var(--cream);text-align:center;padding:48px 24px;">
