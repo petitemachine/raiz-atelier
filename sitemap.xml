@@ -1,2 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://petitemachine.github.io/raiz-atelier/</loc></url></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://petitemachine.github.io/raiz-atelier/</loc></url>
+  <url><loc>https://petitemachine.github.io/raiz-atelier/our-story.html</loc></url>
+  <url><loc>https://petitemachine.github.io/raiz-atelier/historia-raiz.html</loc></url>
+</urlset>

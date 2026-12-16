@@ -15,41 +15,6 @@
   document.querySelectorAll('a[href^="#"][target="_blank"]').forEach(link=>link.removeAttribute('target'));
   const spanish=()=>document.documentElement.lang==='es';
   const currency=cents=>money(cents/100);
-  const seasonNote=document.createElement('p');seasonNote.id='pan-season-note';seasonNote.style.cssText='padding:16px;border:1px solid var(--terracotta);font-weight:700;';
-  document.getElementById('pan-de-muerto-menu').append(seasonNote);
-  function updateSeason(){
-    const closed=RaizSchedule.availableDates(new Date(),35,true).length===0;
-    seasonNote.textContent=closed?(spanish()?'Pedidos de pan de muerto cerrados. Última horneada: 5 de noviembre de 2026.':'Pan de Muerto orders are closed. Final bake: 5 November 2026.'):(spanish()?'Última horneada de pan de muerto: jueves 5 de noviembre de 2026. Pedidos hasta el miércoles 4 de noviembre a las 18:00 (hora de Irlanda).':'Final Pan de Muerto bake: Thursday 5 November 2026. Order by Wednesday 4 November at 6 pm (Irish time).');
-    document.querySelectorAll('#menu .basket-choice').forEach(choice=>{
-      if(choice.dataset.name.includes('Pan de Muerto'))choice.querySelectorAll('button[aria-label^="Add one"]').forEach(button=>button.disabled=closed);
-    });
-  }
-  const methodNote=document.createElement('p');methodNote.setAttribute('role','status');
-  fulfilment.parentElement.append(methodNote);
-  function totalsText(s){
-    const es=spanish();
-    const feeLabel=fulfilment.value==='Agreed meeting point'?(es?'Punto de encuentro':'Meeting point'):(es?'Recogida':'Collection');
-    return 'Subtotal: '+currency(s.subtotal)+'\n'+(s.fee===null?(es?'Entrega: coste pendiente de confirmar':'Delivery: fee pending confirmation'):feeLabel+': '+(s.fee?currency(s.fee):(es?'GRATIS':'FREE')))+'\n'+(s.fee===null?(es?'Total sin entrega: ':'Total excluding delivery: '):'Total: ')+currency(s.total);
-  }
-  function renderTotals(){
-    const el=document.getElementById('basket-total');el.style.whiteSpace='pre-line';
-    el.textContent=cart.length?totalsText(RaizOrder.calculate(cart,fulfilment.value)):'';
-  }
-  function syncFulfilment(){
-    const labels={
-      'Collection in Cherrywood':spanish()?'Recogida en Cherrywood — GRATIS':'Collection in Cherrywood — FREE',
-      'Delivery':spanish()?'Entrega a domicilio — coste por confirmar':'Local delivery — fee to be confirmed',
-      'Agreed meeting point':spanish()?'Punto de encuentro — GRATIS durante el lanzamiento':'Agreed meeting point — FREE during launch'
-    };
-    Array.from(fulfilment.options).forEach(option=>{const value=option.value;option.value=value;option.disabled=false;option.textContent=labels[value]||option.textContent;});
-    const delivery=fulfilment.value==='Delivery';
-    document.getElementById('delivery-field').hidden=!delivery;
-    document.getElementById('delivery-area').required=delivery;
-    methodNote.textContent=spanish()?'Domingos y jueves: recogida en Cherrywood, entrega o punto de encuentro acordado.':'Sundays and Thursdays: collection in Cherrywood, delivery or an agreed meeting point.';
-    renderTotals();
-  }
-  dateInput.addEventListener('change',syncFulfilment);
-  fulfilment.addEventListener('change',syncFulfilment);
   function remember(){try{sessionStorage.setItem(storageKey,JSON.stringify(cart));}catch{}}
   function syncQuantities(){document.querySelectorAll('#menu .basket-choice').forEach(choice=>{
     choice.querySelectorAll('output').forEach(output=>{
@@ -63,7 +28,7 @@
   const oldDraw=drawCart;
   drawCart=function(){
     oldDraw();
-    const summary=RaizOrder.calculate(cart,fulfilment.value);
+    const summary=RaizOrder.calculate(cart);
     const container=document.getElementById('basket-lines');container.replaceChildren();
     if(!summary.lines.length){container.textContent=spanish()?'Tu carrito está vacío.':'Your basket is empty.';}
     summary.lines.forEach(item=>{
@@ -79,19 +44,19 @@
     document.getElementById('basket-total').textContent=cart.length?'Subtotal: '+currency(summary.total):'';
     document.querySelectorAll('.cart-link').forEach(a=>a.textContent=(spanish()?'Carrito':'Basket')+' ('+summary.quantity+')');
     submit.textContent=spanish()?'Revisar pedido completo →':'Review complete order →';
-    syncQuantities();remember();review.hidden=true;populateDates();updateSeason();syncFulfilment();
+    syncQuantities();remember();review.hidden=true;
   };
   try{const saved=JSON.parse(sessionStorage.getItem(storageKey)||'[]');RaizOrder.calculate(saved);if(Array.isArray(saved)&&saved.length)cart.splice(0,cart.length,...saved);}catch{}
   function signature(){return JSON.stringify([cart,...['customer-name','customer-contact','preferred-date','fulfilment','delivery-area','order-details'].map(id=>document.getElementById(id).value)]);}
   buildOrderMessage=function(){
-    const s=RaizOrder.calculate(cart,fulfilment.value);
+    const s=RaizOrder.calculate(cart);
     return ['RAÍZ ATELIER — ORDER REQUEST / SOLICITUD '+orderId,
       'Name: '+document.getElementById('customer-name').value.trim(),
       'Contact: '+document.getElementById('customer-contact').value.trim(),'',
       ...s.lines.map(i=>`${i.name} | ${i.flavour} | ${i.quantity} pieces | ${currency(i.cents)}`),
       ...(s.panDiscount?['Pan de Muerto discount: −'+currency(s.panDiscount)]:[]),
       ...(s.conchaDiscount?['Traditional concha discount: −'+currency(s.conchaDiscount)]:[]),
-      '',s.quantity+' pieces in ONE order / piezas en UN pedido',totalsText(s),
+      '',s.quantity+' pieces in ONE order / piezas en UN pedido','Subtotal: '+currency(s.total),
       'Date: '+dateInput.selectedOptions[0].textContent+' ('+dateInput.value+')',
       'Method: '+(fulfilment.value==='Agreed meeting point'?'Agreed meeting point / Punto de encuentro acordado':fulfilment.value),
       ...(fulfilment.value==='Agreed meeting point'?['Meeting place and time subject to confirmation / Lugar y horario sujetos a confirmación.']:[]),
@@ -108,7 +73,6 @@
     if(conchas&&conchas<3){error.textContent=spanish()?'Elige al menos 3 conchas. Puedes combinar sabores.':'Choose at least 3 conchas. You can mix flavours.';return;}
     const requested=dateInput.value;populateDates();
     if(!requested||dateInput.value!==requested){error.textContent=spanish()?'Elige una fecha disponible.':'Choose an available date.';return;}
-    syncFulfilment();
     if(!form.reportValidity())return;
     const next=signature();
     if(next!==snapshot){snapshot=next;orderId='RZ-'+Date.now().toString(36).toUpperCase();opened=false;}
@@ -126,7 +90,6 @@
       document.getElementById('order-error').textContent=spanish()?'El plazo de las 18:00 para esa fecha ya cerró. Elige otra fecha.':'The 6 pm cutoff for that date has passed. Choose another date.';
       return;
     }
-    syncFulfilment();
     if(signature()!==snapshot){review.hidden=true;return;}
     const popup=window.open('https://wa.me/353873578235?text='+encodeURIComponent(message.value),'_blank');
     if(!popup){notice.textContent=spanish()?'Permite abrir WhatsApp y vuelve a intentarlo.':'Allow WhatsApp to open and try again.';return;}
@@ -134,7 +97,7 @@
     notice.textContent=spanish()?'WhatsApp abierto con TODO el pedido. Pulsa Enviar allí. No necesitas enviar las conchas por separado.':'WhatsApp opened with the COMPLETE order. Tap Send there. Do not send conchas separately.';
   };
   function refreshAvailability(){
-    const previous=dateInput.value;populateDates();updateSeason();syncFulfilment();
+    const previous=dateInput.value;populateDates();
     if(previous&&previous!==dateInput.value){
       review.hidden=true;
       document.getElementById('order-error').textContent=spanish()?'El plazo de las 18:00 para esa fecha ya cerró. Elige otra fecha.':'The 6 pm cutoff for that date has passed. Choose another date.';
