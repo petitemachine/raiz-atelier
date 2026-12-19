@@ -329,7 +329,8 @@
       .hero--christmas .hero-photo {padding:0 20px 30px;}
       .hero--christmas .hero-image {max-width:330px;}
     }
-  </style>
+  .festive-availability{padding:64px 5vw;background:var(--cream);position:relative}.festive-availability h2{text-align:center;font-family:"Playfair Display",serif;font-size:clamp(32px,5vw,54px)}.festive-layout{max-width:1000px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}.festive-calendar{background:var(--white);border:1px solid var(--line);padding:24px}.festive-calendar h3{text-align:center}.festive-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}.festive-grid span{padding:8px 0;font-size:13px}.festive-grid .available{background:#d6e3cc;color:#253b25}.festive-grid .closed{background:#ebd8d2;color:#59382f}.festive-grid .past{color:#8b8077}.festive-preview{display:flex;gap:12px;align-items:center;border-top:1px solid var(--line);padding-top:12px}.festive-preview img{width:90px;height:auto}.festive-preview p{margin:0}.festive-sales{padding:32px;background:var(--white) url('images/raiz-navidad-pattern.png') center/cover;border:1px solid var(--line)}.festive-sales h3{font-family:"Playfair Display",serif;font-size:clamp(30px,4vw,48px);line-height:1.1;color:#783b40}.festive-sales p{line-height:1.6}.festive-sales .button{background:#783b40;color:white;border-color:#783b40}.festive-ornament{width:120px;height:auto;margin:0 auto 16px}@media(max-width:700px){.festive-layout{grid-template-columns:1fr}.festive-calendar,.festive-sales{padding:18px}}
+</style>
   <!-- Cookie consent: Raíz Atelier -->
   <script type="text/javascript" charset="UTF-8" src="https://cdn.cookie-script.com/s/addba4db9f67711619445246deecfc78.js"></script>
   <!-- Microsoft Clarity: Raíz Atelier -->
@@ -340,7 +341,7 @@
       y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "xu7humwxhn");
   </script>
-  <script src="order-schedule.js"></script>
+  <script src="order-schedule.js?v=20261219"></script>
 
   <!-- Google Tag Manager: activated after performance-cookie consent -->
   <script type="text/plain" data-cookiescript="accepted" data-cookiecategory="performance">
@@ -437,6 +438,7 @@
 
 
 
+<section class="festive-availability" id="availability" aria-labelledby="availability-title"><img class="festive-ornament" src="images/christmas-garland.png" alt="" loading="lazy"><p class="eyebrow" style="text-align:center">Plan your next order</p><h2 id="availability-title">Dates &amp; Availability</h2><div class="festive-layout"><div class="festive-calendar"><h3>December 2026</h3><div class="festive-grid" id="festive-calendar"></div><p style="font-size:13px;margin:16px 0"><span style="background:#d6e3cc;padding:4px">Available</span> &nbsp; <span style="background:#ebd8d2;padding:4px">Closed</span></p><div class="festive-preview"><img src="images/ROSCON_DE_REYES_RAIZ_ATELIER_DUBLIN.png" alt="" loading="lazy"><div><strong>January 2027</strong><p>Rosca de Reyes</p><p>Coming this January</p></div></div></div><div class="festive-sales"><p class="eyebrow">Baked fresh for you</p><h3>A little taste of home.</h3><p>Make your celebrations a little sweeter.</p><p>Handmade Mexican conchas, freshly baked in Dublin.</p><p><strong>December 21–23 &amp; 28–31</strong></p><a class="button" href="#menu">Order your conchas</a><p style="font-size:13px;margin-top:12px">Limited availability · Baked to order</p></div></div></section><script>(function(){const g=document.getElementById('festive-calendar'),a=new Set(RaizSchedule.availableDates());function cell(t,c){const e=document.createElement('span');e.textContent=t;if(c)e.className=c;g.append(e);return e;}['M','T','W','T','F','S','S'].forEach(d=>cell(d));cell('');for(let d=1;d<=31;d++){const iso='2026-12-'+String(d).padStart(2,'0'),c=a.has(iso)?'available':d>=24&&d<=27?'closed':'past';cell(d,c).setAttribute('aria-label',iso+' '+(c==='available'?'Available':c==='closed'?'Closed':'Not available'));}})();</script>
 <section class="story" id="story">
       <img src="images/concha-vanilla-web.jpg" alt="Vanilla concha on a wooden board" loading="lazy">
       <div><span class="eyebrow">Our roots</span><h2>Four generations, one shared table.</h2><p>From my great-grandfather Ernesto’s bread in Oaxaca to Raíz in Cherrywood, Dublin: a family tradition made to share.</p><a class="button secondary" href="our-story.html" data-href-en="our-story.html" data-href-es="historia-raiz.html">Our story, mission and vision</a></div>
