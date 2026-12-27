@@ -6,7 +6,8 @@
     const result=[];
     for(let offset=1;offset<=days;offset++){
       const date=new Date(base);date.setUTCDate(base.getUTCDate()+offset);
-      if(![0,4].includes(date.getUTCDay()))continue;
+      const iso=date.toISOString().slice(0,10);
+      if(iso<'2026-12-21'||iso>'2026-12-31'||(iso>='2026-12-24'&&iso<='2026-12-27'))continue;
       // Fixed Irish-local cutoff, rather than a rolling number of hours.
       if(offset===1&&+local.hour>=18)continue;
       result.push(date.toISOString().slice(0,10));
