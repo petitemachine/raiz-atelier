@@ -5,7 +5,10 @@
     const base = {'Traditional Conchas':450,'Talavera Conchas':450,'Gourmet Butter Conchas':500,'Mazapán Conchas':500,'Oaxacan Pan de Muerto':550};
     const lines = items.map(i => {
       const quantity = units(i);
-      const unit = i.name === 'Pan de Muerto' ? 650 : base[i.name];
+      const roscaBase={'Traditional Rosca de Reyes':3600,'Signature Brioche Rosca':4200}[i.name];
+      const fillings={'Traditional Rosca de Reyes':['Without filling','Homemade pineapple jam'],'Signature Brioche Rosca':['Without filling','Apple & cream cheese']};
+      if(roscaBase!==undefined && (!fillings[i.name].includes(i.flavour)||i.pack!==1||i.extra))throw Error('Invalid Rosca selection');
+      const unit = roscaBase!==undefined ? roscaBase+(i.flavour==='Without filling'?0:400) : i.name === 'Pan de Muerto' ? 650 : base[i.name];
       if (!Number.isInteger(quantity) || quantity < 1 || unit === undefined) throw Error('Invalid basket');
       const cents=i.name==='Talavera Conchas' && i.pack===5 ? i.count*(2000+(i.extra||0)*450) : quantity*unit;
       return {...i, quantity, cents};

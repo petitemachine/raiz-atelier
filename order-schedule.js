@@ -7,13 +7,16 @@
     for(let offset=1;offset<=days;offset++){
       const date=new Date(base);date.setUTCDate(base.getUTCDate()+offset);
       const iso=date.toISOString().slice(0,10);
-      if(iso<'2026-12-21'||iso>'2026-12-31'||(iso>='2026-12-24'&&iso<='2026-12-27'))continue;
+      const december=iso>='2026-12-21'&&iso<='2026-12-31'&&!(iso>='2026-12-24'&&iso<='2026-12-27');
+      const january=(iso>='2027-01-02'&&iso<='2027-01-15')||iso==='2027-01-22'||iso==='2027-01-29';
+      if(!january)continue;
       // Fixed Irish-local cutoff, rather than a rolling number of hours.
-      if(offset===1&&+local.hour>=18)continue;
+      if(offset===1&&+local.hour>=20)continue;
       result.push(date.toISOString().slice(0,10));
     }
     return result;
   }
-  root.RaizSchedule={availableDates};
+  function dailyCapacity(iso){return ((iso>='2027-01-02'&&iso<='2027-01-15')||iso==='2027-01-22'||iso==='2027-01-29')?3:null;}
+  root.RaizSchedule={availableDates,dailyCapacity};
   if(typeof module!=='undefined')module.exports=root.RaizSchedule;
 })(typeof window==='undefined'?globalThis:window);

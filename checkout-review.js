@@ -53,7 +53,7 @@
     return ['RAÍZ ATELIER — ORDER REQUEST / SOLICITUD '+orderId,
       'Name: '+document.getElementById('customer-name').value.trim(),
       'Contact: '+document.getElementById('customer-contact').value.trim(),'',
-      ...s.lines.map(i=>`${i.name} | ${i.flavour} | ${i.quantity} pieces | ${currency(i.cents)}`),
+      ...s.lines.map(i=>i.name.includes('Rosca')?`${i.name} | ${i.flavour} | ${i.quantity} rosca(s) | ${currency(i.cents)}${i.flavour!=='Without filling'?' (filling supplement: +€4 per rosca)':''}`:`${i.name} | ${i.flavour} | ${i.quantity} pieces | ${currency(i.cents)}`),
       ...(s.panDiscount?['Pan de Muerto discount: −'+currency(s.panDiscount)]:[]),
       ...(s.conchaDiscount?['Traditional concha discount: −'+currency(s.conchaDiscount)]:[]),
       '',s.quantity+' pieces in ONE order / piezas en UN pedido','Subtotal: '+currency(s.total),
@@ -62,7 +62,7 @@
       ...(fulfilment.value==='Agreed meeting point'?['Meeting place and time subject to confirmation / Lugar y horario sujetos a confirmación.']:[]),
       ...(fulfilment.value==='Delivery'?['Address: '+document.getElementById('delivery-area').value.trim(),'Delivery fee pending confirmation; not included in subtotal.']:[]),
       ...(document.getElementById('order-details').value.trim()?['Notes: '+document.getElementById('order-details').value.trim()]:[]),
-      'Availability and payment pending confirmation.'].join('\n');
+      'Full payment in advance secures your Rosca.'].join('\n');
   };
   form.addEventListener('input',()=>{review.hidden=true;});
   form.addEventListener('change',()=>{review.hidden=true;});
@@ -73,12 +73,15 @@
     if(conchas&&conchas<3){error.textContent=spanish()?'Elige al menos 3 conchas. Puedes combinar sabores.':'Choose at least 3 conchas. You can mix flavours.';return;}
     const requested=dateInput.value;populateDates();
     if(!requested||dateInput.value!==requested){error.textContent=spanish()?'Elige una fecha disponible.':'Choose an available date.';return;}
+    const roscas=cart.filter(item=>item.name==='Traditional Rosca de Reyes'||item.name==='Signature Brioche Rosca').reduce((total,item)=>total+item.count,0);
+    const capacity=RaizSchedule.dailyCapacity(requested);
+    if(capacity!==null&&roscas>capacity){error.textContent=spanish()?'El cupo es de 3 roscas al día. Reduce la cantidad o elige otra fecha.':'Capacity is 3 Roscas per day. Reduce the quantity or choose another date.';return;}
     if(!form.reportValidity())return;
     const next=signature();
     if(next!==snapshot){snapshot=next;orderId='RZ-'+Date.now().toString(36).toUpperCase();opened=false;}
     heading.textContent=spanish()?'Todo tu pedido en un solo mensaje':'Your entire order in one message';
     message.value=buildOrderMessage();
-    notice.textContent=opened?(spanish()?'WhatsApp ya se abrió para esta solicitud. Si ya la enviaste, no la repitas.':'WhatsApp already opened for this request. If you sent it, do not send it again.'):(spanish()?'Comprueba que están las conchas y el pan de muerto antes de continuar.':'Check that all your conchas and Pan de Muerto are included before continuing.');
+    notice.textContent=opened?(spanish()?'WhatsApp ya se abrió para esta solicitud. Si ya la enviaste, no la repitas.':'WhatsApp already opened for this request. If you sent it, do not send it again.'):(spanish()?'Revisa tu fecha, productos, rellenos y datos de entrega.':'Check your date, products, fillings and delivery details.');
     send.textContent=spanish()?'Abrir WhatsApp con TODO el pedido':'Open WhatsApp with the COMPLETE order';send.disabled=opened;
     review.hidden=false;review.scrollIntoView({behavior:'smooth',block:'center'});
   };
@@ -87,7 +90,7 @@
     const requested=dateInput.value;populateDates();
     if(!requested||dateInput.value!==requested){
       review.hidden=true;
-      document.getElementById('order-error').textContent=spanish()?'El plazo de las 18:00 para esa fecha ya cerró. Elige otra fecha.':'The 6 pm cutoff for that date has passed. Choose another date.';
+      document.getElementById('order-error').textContent=spanish()?'El plazo de las 20:00 para esa fecha ya cerró. Elige otra fecha.':'The 8 pm cutoff for that date has passed. Choose another date.';
       return;
     }
     if(signature()!==snapshot){review.hidden=true;return;}
@@ -100,7 +103,7 @@
     const previous=dateInput.value;populateDates();
     if(previous&&previous!==dateInput.value){
       review.hidden=true;
-      document.getElementById('order-error').textContent=spanish()?'El plazo de las 18:00 para esa fecha ya cerró. Elige otra fecha.':'The 6 pm cutoff for that date has passed. Choose another date.';
+      document.getElementById('order-error').textContent=spanish()?'El plazo de las 20:00 para esa fecha ya cerró. Elige otra fecha.':'The 8 pm cutoff for that date has passed. Choose another date.';
     }
   }
   setInterval(refreshAvailability,30000);
