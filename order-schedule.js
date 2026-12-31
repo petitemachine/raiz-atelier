@@ -16,7 +16,7 @@
     }
     return result;
   }
-  function dailyCapacity(iso){if(iso==='2027-01-10')return 0;return ((iso>='2027-01-02'&&iso<='2027-01-15')||iso==='2027-01-22'||iso==='2027-01-29')?3:null;}
+  function dailyCapacity(iso){if(iso==='2027-01-10')return 0;if(iso==='2027-01-02')return 2;return ((iso>='2027-01-02'&&iso<='2027-01-15')||iso==='2027-01-22'||iso==='2027-01-29')?3:null;}
   root.RaizSchedule={availableDates,dailyCapacity};
   if(typeof module!=='undefined')module.exports=root.RaizSchedule;
 })(typeof window==='undefined'?globalThis:window);

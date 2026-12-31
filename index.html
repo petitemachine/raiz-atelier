@@ -344,7 +344,7 @@
       y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "xu7humwxhn");
   </script>
-  <script src="order-schedule.js?v=20261230-jan10-full"></script>
+  <script src="order-schedule.js?v=20261231-jan2-two"></script>
 
   <!-- Google Tag Manager: activated after performance-cookie consent -->
   <script type="text/plain" data-cookiescript="accepted" data-cookiecategory="performance">
@@ -435,7 +435,7 @@
 <div class="festive-calendar"><h3>December 2026</h3><div class="festive-grid" id="festive-calendar"></div></div>
 <div class="festive-calendar"><h3>January 2027</h3><div class="festive-grid" id="january-calendar"></div><p style="font-size:13px;text-align:center">Rosca de Reyes · 2–15 January (10 January fully booked), then Friday 22 &amp; 29 January</p></div>
 </div><p style="text-align:center">Limited slots per day.</p><p style="text-align:center">For catering, please contact us to arrange a separate order.</p><p style="font-size:13px;text-align:center;margin:20px 0"><span style="background:#d6e3cc;padding:4px">Available</span> &nbsp; <span style="background:#a33138;color:#fff;padding:4px">Fully booked</span> &nbsp; <span style="background:#e5e5e5;color:#666;padding:4px">Unavailable</span></p>
-</section><script>(function(){const available=new Set(RaizSchedule.availableDates());function render(id,year,month){const grid=document.getElementById(id);function cell(text,cls){const el=document.createElement('span');el.textContent=text;if(cls)el.className=cls;grid.append(el);return el;}['M','T','W','T','F','S','S'].forEach(day=>cell(day));const start=(new Date(Date.UTC(year,month-1,1)).getUTCDay()+6)%7;for(let i=0;i<start;i++)cell('');const days=new Date(Date.UTC(year,month,0)).getUTCDate();for(let day=1;day<=days;day++){const iso=year+'-'+String(month).padStart(2,'0')+'-'+String(day).padStart(2,'0');const soldOut=RaizSchedule.dailyCapacity(iso)===0;const closed=soldOut||month===12||(month===1&&(day===1||(day>=16&&day!==22&&day!==29)));const cls=soldOut?'sold-out':available.has(iso)?'available':closed?'closed':'past';const dayCell=cell(day,cls);if(soldOut){const label=document.createElement('small');label.textContent='Fully booked';label.style.cssText='display:block;font-size:9px';dayCell.append(label);}if(RaizSchedule.dailyCapacity(iso)===3){const capacity=document.createElement('small');capacity.textContent='3 slots max';capacity.style.cssText='display:block;font-size:9px';dayCell.append(capacity);}dayCell.setAttribute('aria-label',iso+' '+(soldOut?'Fully booked':cls==='available'?'Available':cls==='closed'?'Closed':cls==='pending'?'Dates coming soon':'Not available'));}}render('festive-calendar',2026,12);render('january-calendar',2027,1);})();</script>
+</section><script>(function(){const available=new Set(RaizSchedule.availableDates());function render(id,year,month){const grid=document.getElementById(id);function cell(text,cls){const el=document.createElement('span');el.textContent=text;if(cls)el.className=cls;grid.append(el);return el;}['M','T','W','T','F','S','S'].forEach(day=>cell(day));const start=(new Date(Date.UTC(year,month-1,1)).getUTCDay()+6)%7;for(let i=0;i<start;i++)cell('');const days=new Date(Date.UTC(year,month,0)).getUTCDate();for(let day=1;day<=days;day++){const iso=year+'-'+String(month).padStart(2,'0')+'-'+String(day).padStart(2,'0');const soldOut=RaizSchedule.dailyCapacity(iso)===0;const closed=soldOut||month===12||(month===1&&(day===1||(day>=16&&day!==22&&day!==29)));const cls=soldOut?'sold-out':available.has(iso)?'available':closed?'closed':'past';const dayCell=cell(day,cls);if(soldOut){const label=document.createElement('small');label.textContent='Fully booked';label.style.cssText='display:block;font-size:9px';dayCell.append(label);}const cap=RaizSchedule.dailyCapacity(iso);if(cap>0){const capacity=document.createElement('small');capacity.textContent=cap===2?'2 slots left':cap+' slots max';capacity.style.cssText='display:block;font-size:9px';dayCell.append(capacity);}dayCell.setAttribute('aria-label',iso+' '+(soldOut?'Fully booked':cls==='available'?'Available':cls==='closed'?'Closed':cls==='pending'?'Dates coming soon':'Not available'));}}render('festive-calendar',2026,12);render('january-calendar',2027,1);})();</script>
 
 <section class="order" id="order">
       <div class="section-heading"><span class="eyebrow">Your order</span><h2>Ready for something sweet?</h2><p>Choose your date, Rosca and delivery. Review everything before sending your order.</p></div>
@@ -661,9 +661,9 @@
       window.open('https://wa.me/353873578235?text='+encodeURIComponent(buildOrderMessage()),'_blank','noopener,noreferrer');
     };
   </script>
-  <script src="raiz-language.js?v=20261230-rosca-final-draft"></script>
+  <script src="raiz-language.js?v=20261231-jan2-two"></script>
   <script src="order-summary.js?v=20261230-rosca-final-draft"></script>
-  <script src="checkout-review.js?v=20261230-rosca-final-draft"></script>
+  <script src="checkout-review.js?v=20261231-jan2-two"></script>
 <script>
 document.querySelectorAll('.talavera-box-add').forEach(button=>button.addEventListener('click',()=>{
 const pack=Number(button.dataset.pack),existing=cart.find(i=>i.name==='Talavera Conchas'&&i.pack===pack&&i.flavour==='Talavera');
@@ -678,5 +678,5 @@ const existing=cart.find(i=>i.name===name&&i.flavour===flavour&&i.pack===1);
 if(existing)existing.count+=count;else cart.push({name,flavour,pack:1,count,extra:0});
 drawCart();choice.querySelector('.rosca-added').textContent=document.documentElement.lang==='es'?'Añadido al carrito':'Added to basket';
 }));
-</script><script src="reservation.js?v=20261230-rosca-final-draft"></script></body>
+</script><script src="reservation.js?v=20261231-jan2-two"></script></body>
 </html>

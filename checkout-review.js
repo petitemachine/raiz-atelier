@@ -75,7 +75,7 @@
     if(!requested||dateInput.value!==requested){error.textContent=spanish()?'Elige una fecha disponible.':'Choose an available date.';return;}
     const roscas=cart.filter(item=>item.name==='Traditional Rosca de Reyes'||item.name==='Signature Brioche Rosca').reduce((total,item)=>total+item.count,0);
     const capacity=RaizSchedule.dailyCapacity(requested);
-    if(capacity!==null&&roscas>capacity){error.textContent=spanish()?'El cupo es de 3 roscas al día. Reduce la cantidad o elige otra fecha.':'Capacity is 3 Roscas per day. Reduce the quantity or choose another date.';return;}
+    if(capacity!==null&&roscas>capacity){error.textContent=spanish()?'El cupo para esta fecha es de '+capacity+' roscas. Reduce la cantidad o elige otra fecha.':'Capacity for this date is '+capacity+' Roscas. Reduce the quantity or choose another date.';return;}
     if(!form.reportValidity())return;
     const next=signature();
     if(next!==snapshot){snapshot=next;orderId='RZ-'+Date.now().toString(36).toUpperCase();opened=false;}
